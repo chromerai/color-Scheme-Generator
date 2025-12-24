@@ -8,12 +8,14 @@ let resetBtn = document.getElementById('reset-btn')
 
 const base_url = "https://www.thecolorapi.com/scheme?"
 const DEFAULT_COLOR = "#e22222"
+const DEFAULT_SCHEME = "monochrome"
 window.addEventListener('load', () => {
     let storedInput = localStorage.getItem('colorInput')
     if(storedInput) {
         storedInput = JSON.parse(storedInput).toUpperCase();
         inputTextEl.value = storedInput
         inputColorEl.value = storedInput
+        selectSchemeEl.value = DEFAULT_SCHEME
         GenerateColorScheme()
     }
     else {
@@ -133,5 +135,6 @@ resetBtn.addEventListener('click', () => {
     localStorage.removeItem('colorInput')
     inputTextEl.value = ''
     inputColorEl.value = DEFAULT_COLOR
+    selectSchemeEl.value = DEFAULT_SCHEME
     GenerateColorScheme()
 })
