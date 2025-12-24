@@ -1,0 +1,226 @@
+html{
+  font-family: "Inter", sans-serif;
+}
+
+body {
+    width: 100%;
+    padding: 0;
+    margin: 0 auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+/*Header*/
+
+header {
+    text-align: center;
+    background: rgba(255, 255, 240, 0.35);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    margin: 0;
+}
+
+/*MAIN*/
+main {
+    margin: 100px auto;
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #FFFDFE;
+}
+
+.selection-panel {
+    display: flex;
+    gap: 15px;
+    padding: 30px 15px;
+    background-color: #FFFFFF;
+    justify-content: center;
+}
+
+input[type="color"] {
+    width: 70px;
+    height: 40px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #9CA3AF;
+    border-radius: 5px;
+    background: white;
+    font-size: medium;
+}
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #9CA3AF;
+    border-radius: 5px;
+    width: 280px;
+    background: white;
+    transition: 0.4s;
+}
+
+select::picker-icon {
+    color: #9CA3AF;
+    content: "\2335";
+    transform: translateY(-2px);
+    transition: 0.4s rotate;
+}
+
+::picker(select) {
+  top: calc(anchor(bottom) + 5px);
+  border-radius: 5px;
+  border: none;
+  box-shadow:  0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+option {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px;
+  transition: 0.4s;
+}
+
+option::checkmark {
+  order: 1;
+  margin-left: auto;
+  content: "\2713";
+  color: #3B82F6;
+}
+
+select:open::picker-icon {
+  rotate: 180deg;
+}
+
+#get-scheme-btn {
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #9CA3AF;
+    border-radius: 10px;
+    transition: all 0.3s cubic-beizer(0.4, 0, 0.2, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#get-scheme-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, whitesmoke, limegreen);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s ease;
+}
+
+#get-scheme-btn:hover::after {
+    transform: scaleX(1);
+}
+
+#get-scheme-btn:hover{
+    background: #27272a;
+    border-color: #3f3f46;
+    transform: translateX(-2px);
+}
+
+#get-scheme-btn:active {
+    transform: translateX(0);
+}
+
+#generated-schemes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.color-bar{
+    padding-bottom: 500px;
+    height: 8%;
+}
+
+.color-hex-code {
+    text-align: center;
+}
+
+/* RESET-BUTTON */
+
+
+#reset-btn {
+    padding: 12px 28px;
+    margin: 24px auto;
+    background: #18181b;
+    color: #fafafa;
+    border: 1px solid #27272a;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#reset-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+#reset-btn:hover::after {
+    transform: scaleX(1);
+}
+
+#reset-btn:hover {
+    background: #27272a;
+    border-color: #3f3f46;
+    transform: translateX(-2px);
+}
+
+#reset-btn:active {
+    transform: translateX(0);
+}
+
+#confirmation-msg {
+    position: fixed;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0 0 0 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#confirmation-msg.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#confirmation-msg.success {
+    background-color: #10B981;
+}
+
+#confirmation-msg.error {
+    background-color: #E44444;
+}
